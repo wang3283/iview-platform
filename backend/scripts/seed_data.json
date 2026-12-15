@@ -1,0 +1,202 @@
+{
+  "microscopes": [
+    {
+      "code": "TEM",
+      "name_en": "Transmission Electron Microscope",
+      "sort_order": 1
+    },
+    {
+      "code": "SEM",
+      "name_en": "Scanning Electron Microscope",
+      "sort_order": 2
+    },
+    {
+      "code": "SBFSEM",
+      "name_en": "Serial Block-Face SEM",
+      "sort_order": 7
+    },
+    {
+      "code": "PHOTO",
+      "name_en": "Ordinary photo",
+      "sort_order": 9
+    }
+  ],
+  "sample_types": [
+    {
+      "code": "PLANT",
+      "name_en": "Plant",
+      "sort_order": 1
+    },
+    {
+      "code": "PLANT_LEAF",
+      "name_en": "Plant leaf",
+      "parent_code": "PLANT",
+      "sort_order": 2
+    },
+    {
+      "code": "ANIMAL",
+      "name_en": "Animal",
+      "sort_order": 3
+    },
+    {
+      "code": "CELL",
+      "name_en": "Cultured cells",
+      "sort_order": 4
+    }
+  ],
+  "organs": [
+    {
+      "code": "root",
+      "name_en": "root",
+      "sort_order": 1
+    },
+    {
+      "code": "nodule",
+      "name_en": "nodule",
+      "sort_order": 2
+    },
+    {
+      "code": "leaf",
+      "name_en": "leaf",
+      "sort_order": 3
+    },
+    {
+      "code": "stem",
+      "name_en": "stem",
+      "sort_order": 4
+    },
+    {
+      "code": "seed",
+      "name_en": "seed",
+      "sort_order": 5
+    }
+  ],
+  "target_types": [
+    {
+      "code": "chloroplast",
+      "name_en": "Chloroplast",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT,PLANT_LEAF",
+      "annotation_types": "polygon,mask",
+      "color": "#10b981",
+      "sort_order": 1
+    },
+    {
+      "code": "thylakoid",
+      "name_en": "Granum",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT,PLANT_LEAF",
+      "annotation_types": "polygon,mask,line",
+      "color": "#16a34a",
+      "sort_order": 2
+    },
+    {
+      "code": "starch_granule",
+      "name_en": "Starch granule",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT",
+      "annotation_types": "polygon,mask",
+      "color": "#f59e0b",
+      "sort_order": 3
+    },
+    {
+      "code": "mitochondria",
+      "name_en": "Mitochondria",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT,ANIMAL",
+      "annotation_types": "polygon,mask",
+      "color": "#ef4444",
+      "sort_order": 4
+    },
+    {
+      "code": "nucleus",
+      "name_en": "Nucleus",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT,ANIMAL",
+      "annotation_types": "polygon,mask",
+      "color": "#2563eb",
+      "sort_order": 5
+    },
+    {
+      "code": "plastoglobule",
+      "name_en": "Plastoglobule",
+      "microscope_codes": "TEM",
+      "sample_type_codes": "PLANT,PLANT_LEAF",
+      "annotation_types": "polygon,mask",
+      "color": "#a855f7",
+      "sort_order": 6
+    },
+    {
+      "code": "endoplasmic_reticulum",
+      "name_en": "Endoplasmic reticulum",
+      "microscope_codes": "TEM,SBFSEM",
+      "sample_type_codes": "ANIMAL,PLANT,CELL",
+      "annotation_types": "polygon,mask",
+      "color": "#0891b2",
+      "sort_order": 7
+    },
+    {
+      "code": "lipid_droplet",
+      "name_en": "Lipid droplet",
+      "microscope_codes": "TEM,SBFSEM",
+      "sample_type_codes": "ANIMAL,PLANT,CELL",
+      "annotation_types": "polygon,mask",
+      "color": "#f97316",
+      "sort_order": 8
+    },
+    {
+      "code": "vacuole",
+      "name_en": "Vacuole",
+      "microscope_codes": "TEM,SEM",
+      "sample_type_codes": null,
+      "annotation_types": "polygon,mask",
+      "color": "#64748b",
+      "sort_order": 9
+    },
+    {
+      "code": "cell_wall",
+      "name_en": "Cell wall",
+      "microscope_codes": "TEM,SEM",
+      "sample_type_codes": null,
+      "annotation_types": "polygon,mask",
+      "color": "#64748b",
+      "sort_order": 10
+    },
+    {
+      "code": "cell",
+      "name_en": "Cell",
+      "microscope_codes": "TEM,SEM",
+      "sample_type_codes": null,
+      "annotation_types": "polygon,mask",
+      "color": "#64748b",
+      "sort_order": 11
+    }
+  ],
+  "roles": [
+    {
+      "role_code": "admin",
+      "role_name_en": "Administrator",
+      "description": "Full access, including users and permissions."
+    },
+    {
+      "role_code": "engineer",
+      "role_name_en": "Engineer",
+      "description": "Instrument engineer; manages images of assigned microscopes."
+    },
+    {
+      "role_code": "tech",
+      "role_name_en": "Technician",
+      "description": "Annotation and model work."
+    },
+    {
+      "role_code": "user",
+      "role_name_en": "User",
+      "description": "Regular user."
+    },
+    {
+      "role_code": "reviewer",
+      "role_name_en": "Reviewer",
+      "description": "Read-only demo account: browsing and compute-only actions; saving, editing and deleting are refused."
+    }
+  ]
+}

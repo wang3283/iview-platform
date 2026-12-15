@@ -1,0 +1,24 @@
+iView platform
+Copyright (C) 2026 the iView authors
+
+This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU Affero General Public License, version 3, as published by the Free Software
+Foundation (see LICENSE). If you run a modified version as a network service, you must
+offer its source code to the users of that service (AGPL-3.0, section 13).
+
+Third-party software used by iView (not included in this repository unless stated):
+
+* X-AnyLabeling-Server (https://github.com/CVHub520/X-AnyLabeling-Server), AGPL-3.0.
+  The model service in model-server/ installs it at a pinned commit and adds the files
+  in model-server/overlay/. Of these, app/api/predict.py and the files in configs/ are
+  modified versions of upstream files; the files in app/models/ are new.
+* Ultralytics YOLO (https://github.com/ultralytics/ultralytics), AGPL-3.0.
+* SAM 2 / SAM 2.1 (https://github.com/facebookresearch/sam2), Apache-2.0.
+* SAM 3 (https://github.com/facebookresearch/sam3), SAM License (optional).
+* micro-SAM (https://github.com/computational-cell-analytics/micro-sam), MIT (optional).
+* nnU-Net v2 (https://github.com/MIC-DKFZ/nnUNet), Apache-2.0 (optional).
+* Vue, Element Plus, ECharts, three.js, Konva and other front-end packages listed in
+  frontend/package.json, under their own licenses (mostly MIT, Apache-2.0).
+* Python packages listed in backend/requirements.txt, under their own licenses.
+
+The released model weights are distributed separately, under the license stated with them.

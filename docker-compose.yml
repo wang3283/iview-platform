@@ -1,0 +1,97 @@
+# iView with all services. Copy .env.example to .env and fill it in first.
+#   docker compose up -d --build                     (without the GPU model service)
+#   docker compose --profile gpu up -d --build       (with the model service)
+# Then create the tables, dictionaries and the first administrator:
+#   docker compose exec backend python scripts/init_platform.py --admin-user admin
+# Open http://localhost:5001/emview/
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-emview}
+      MYSQL_USER: ${DB_USER:-iview}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+
+  minio:
+    image: minio/minio:latest
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${EMVIEW_MINIO_ACCESS_KEY:?set EMVIEW_MINIO_ACCESS_KEY in .env}
+      MINIO_ROOT_PASSWORD: ${EMVIEW_MINIO_SECRET_KEY:?set EMVIEW_MINIO_SECRET_KEY in .env}
+    volumes:
+      - minio_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment: &backend_env
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      REDIS_HOST: redis
+      MINIO_ENDPOINT: minio:9000
+      XAL_URL: http://model-server:8008
+      XAL_ROOT: /opt/xal
+      IVIEW_DATA_DIR: /app/data
+    volumes: &backend_volumes
+      - ./data:/app/data
+      - xal_configs:/opt/xal/configs
+      - xal_weights:/opt/xal/weights
+    ports:
+      - "5001:5001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file: .env
+    environment: *backend_env
+    volumes: *backend_volumes
+    command: ["celery", "-A", "tasks.celery_app", "worker", "-Q", "ingest,ai,stats,default", "--concurrency", "2", "--loglevel", "INFO"]
+    depends_on:
+      - backend
+
+  model-server:
+    profiles: ["gpu"]
+    build: ./model-server
+    environment:
+      XANYLABELING_API_KEY: ${EMVIEW_XAL_API_KEY:?set EMVIEW_XAL_API_KEY in .env}
+    volumes:
+      - xal_configs:/opt/xal/configs
+      - xal_weights:/opt/xal/weights
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:
+  xal_configs:
+  xal_weights:

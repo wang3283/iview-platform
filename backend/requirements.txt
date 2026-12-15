@@ -1,0 +1,61 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.18
+pydantic==2.10.3
+
+# Database
+sqlalchemy==2.0.36
+pymysql==1.1.1
+cryptography==44.0.0
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+
+# Task queue, cache and object storage
+celery==5.4.0
+redis==5.2.1
+minio==7.2.13
+
+# Images
+pillow==11.0.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+scipy==1.14.1
+scikit-image==0.24.0
+imagehash==4.3.1
+pytesseract==0.3.13
+mrcfile==1.5.4
+tifffile==2025.5.10
+
+# AI (CPU builds by default; install CUDA builds of torch/torchvision for GPU training)
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.4.57
+pycocotools==2.0.11
+
+# Statistics, tables and figures
+pandas==2.2.3
+scikit-learn==1.7.2
+statsmodels==0.14.4
+matplotlib==3.9.4
+openpyxl==3.1.5
+reportlab==4.5.1
+svglib==1.5.1
+python-pptx==1.0.2
+
+# Serial sections: meshes and label-volume export
+pyvista==0.46.5
+vtk==9.5.2
+zarr==2.18.3
+ome-zarr==0.9.0
+
+# Utilities
+PyYAML==6.0.2
+
+# Optional (install when needed):
+#   hyperspy, ncempy   read DM3/DM4 files and their pixel size
+#   nnunetv2           nnU-Net training and inference
+#   sam2               local SAM 2 fallback when the model service is unavailable

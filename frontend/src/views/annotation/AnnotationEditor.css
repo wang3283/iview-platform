@@ -1,0 +1,856 @@
+.annotation-editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--em-space-sm);
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.editor-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.editor-subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.task-id-code {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.editor-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.image-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.image-nav-pos {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.toolbar-group--image {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.class-mode-row {
+  width: 100%;
+}
+
+.editor-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.layout-splitter-v {
+  flex-shrink: 0;
+  width: 6px;
+  margin: 0 4px;
+  border-radius: 3px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.layout-splitter-v:hover {
+  background: var(--em-border-strong, rgba(64, 158, 255, 0.35));
+}
+
+.control-sidebar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.tool-panel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--em-bg-card);
+  border: 1px solid var(--em-border-base);
+  border-radius: var(--em-radius-md);
+}
+
+.side-tool-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 10px;
+}
+
+.side-tool-tabs .el-tabs__header {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.side-tool-tabs .el-tabs__content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.side-tool-tabs .el-tab-pane {
+  height: 100%;
+}
+
+.tool-pane {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 8px;
+}
+
+.tool-pane--objects {
+  gap: 8px;
+}
+
+.tool-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.object-table-wrap {
+  flex: 1;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.object-keyword-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.object-pagination {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
+.object-pagination .el-pagination {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  justify-content: flex-end;
+}
+
+.tool-pane--scale,
+.tool-pane--ai {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tool-pane-empty {
+  font-size: 12px;
+  padding: 12px 0;
+}
+
+.workspace-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.workspace-toolbar--primary {
+  padding: 8px 10px;
+  background: var(--em-bg-subtle, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--em-border-base);
+  border-radius: var(--em-radius-md);
+}
+
+.workspace-toolbar--secondary {
+  padding-bottom: 4px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-label {
+  font-size: 12px;
+  color: var(--em-text-secondary);
+  white-space: nowrap;
+}
+
+.toolbar-image-select {
+  width: 200px;
+}
+
+.toolbar-class-input {
+  width: 160px;
+  max-width: 220px;
+}
+
+.toolbar-class-color {
+  flex-shrink: 0;
+}
+
+.class-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.class-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.class-mode-inline {
+  flex-shrink: 0;
+}
+
+.toolbar-group--scale {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.toolbar-scale-btn {
+  margin-left: auto;
+}
+
+.compact-block {
+  padding: 0;
+}
+
+.compact-block .el-card__body {
+  padding: var(--em-card-padding-compact);
+}
+
+.side-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--em-text-primary);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--em-border-base);
+}
+
+.scale-side-card .scale-label-panel {
+  gap: 6px;
+}
+
+.scale-warn-banner {
+  margin-bottom: 8px;
+}
+
+.sidebar-form .el-form-item__label {
+  font-size: 12px !important;
+  color: var(--em-text-secondary) !important;
+}
+
+.object-count-hint {
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.objects-truncated-hint {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.object-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.object-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.object-filter-row .object-keyword-input {
+  grid-column: 1 / -1;
+}
+
+.object-filter-row .el-select {
+  width: 100%;
+}
+
+.filter-result-hint {
+  margin: 0 0 6px;
+  font-size: 11px;
+}
+
+.annotation-row-picked {
+  background-color: var(--em-primary-soft) !important;
+}
+
+.annotation-row-picked td {
+  background-color: transparent !important;
+}
+
+.object-empty {
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.canvas-panel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.workspace-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px !important;
+}
+
+.workspace-card .el-card__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace-card--busy-host {
+  position: relative;
+}
+
+/* Image adjustment overlay at the top right of the canvas (shared by normal and fullscreen modes, so settings are kept) */
+.canvas-adjust-float {
+  position: absolute;
+  top: 52px;
+  right: 14px;
+  z-index: 30;
+  width: 580px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 64px);
+  overflow: auto;
+  padding: 8px 10px 10px;
+  background: var(--el-bg-color, #fff);
+  border: 1px solid var(--el-border-color-light, #e4e7ed);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+.canvas-adjust-float .adjust-head {
+  padding-right: 44px;
+}
+
+.canvas-adjust-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 1;
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.target-banner {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.canvas-status {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.edit-target {
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.workspace-card .el-card__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.canvas-resize-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.canvas-resize-wrap .resize-handle {
+  position: absolute;
+  z-index: 4;
+  background: transparent;
+}
+
+.canvas-resize-wrap .resize-handle:hover {
+  background: rgba(64, 158, 255, 0.25);
+}
+
+.canvas-resize-wrap .handle-n,
+.canvas-resize-wrap .handle-s {
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.canvas-resize-wrap .handle-n {
+  top: -3px;
+}
+
+.canvas-resize-wrap .handle-s {
+  bottom: -3px;
+}
+
+.canvas-resize-wrap .handle-e,
+.canvas-resize-wrap .handle-w {
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.canvas-resize-wrap .handle-e {
+  right: -3px;
+}
+
+.canvas-resize-wrap .handle-w {
+  left: -3px;
+}
+
+.canvas-resize-wrap .handle-ne,
+.canvas-resize-wrap .handle-nw,
+.canvas-resize-wrap .handle-se,
+.canvas-resize-wrap .handle-sw {
+  width: 12px;
+  height: 12px;
+}
+
+.canvas-resize-wrap .handle-ne {
+  top: -4px;
+  right: -4px;
+  cursor: nesw-resize;
+}
+
+.canvas-resize-wrap .handle-nw {
+  top: -4px;
+  left: -4px;
+  cursor: nwse-resize;
+}
+
+.canvas-resize-wrap .handle-se {
+  right: -4px;
+  bottom: -4px;
+  cursor: nwse-resize;
+}
+
+.canvas-resize-wrap .handle-sw {
+  left: -4px;
+  bottom: -4px;
+  cursor: nesw-resize;
+}
+
+.canvas-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-host .polygon-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-host .editor-viewport {
+  flex: 1;
+  min-height: 280px;
+  height: auto;
+  max-height: none;
+}
+
+.preview-loading {
+  padding: 48px;
+  text-align: center;
+}
+
+.canvas-image-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  pointer-events: none;
+}
+
+.canvas-image-loading-text {
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Fullscreen editing: grid placeholders, so the top bar / side rail do not overlap the canvas toolbar */
+.annotation-editor-container.is-focus-mode {
+  position: fixed;
+  inset: 0;
+  /* Below Element Plus popups (about 2000), so the fullscreen click-to-delete confirm box can show */
+  z-index: 120;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  background: var(--em-bg-page, #f0f2f5);
+  overflow: hidden;
+}
+
+.is-focus-mode .editor-page-head {
+  display: none;
+}
+
+.is-focus-mode .focus-tool-rail {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  position: relative;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  z-index: 1;
+  box-shadow: none;
+}
+
+.is-focus-mode .focus-top-float {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  z-index: 1;
+  box-shadow: none;
+  backdrop-filter: none;
+  background: var(--em-bg-card, #fff);
+}
+
+.is-focus-mode .editor-layout {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  flex: unset;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.is-focus-mode .canvas-panel {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.is-focus-mode .workspace-card {
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--em-radius-md);
+}
+
+.is-focus-mode .workspace-card .el-card__body {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 8px;
+  box-sizing: border-box;
+  gap: 6px;
+}
+
+.is-focus-mode .canvas-resize-wrap {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+.is-focus-mode .resize-handle {
+  display: none;
+}
+
+.is-focus-mode .canvas-host .editor-viewport {
+  min-height: 0;
+  height: 100%;
+}
+
+/* The canvas's own toolbar stays fully visible and does not overlap the top bar */
+.is-focus-mode .canvas-host .editor-toolbar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.focus-tool-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  background: var(--em-bg-card, #fff);
+  border: 1px solid var(--em-border-base);
+  border-radius: var(--em-radius-md);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.focus-rail-btn {
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 2px !important;
+  margin: 0 !important;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.focus-rail-divider {
+  height: 1px;
+  margin: 2px 4px;
+  background: var(--em-border-base);
+  flex-shrink: 0;
+}
+
+.focus-top-float {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--em-border-base);
+  border-radius: var(--em-radius-md);
+  flex-shrink: 0;
+}
+
+.focus-action-bar {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 2px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+  z-index: auto;
+}
+
+.tool-panel.is-focus-float {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 28;
+  width: 340px !important;
+  max-width: min(420px, calc(100% - 16px));
+  display: none;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+}
+
+.tool-panel.is-focus-float.is-focus-float-open {
+  display: flex;
+}
+
+.is-focus-mode .annotation-mobile-tool-fab {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .annotation-editor-container {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .annotation-editor-container.is-focus-mode {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .editor-page-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .editor-layout {
+    flex-direction: column;
+  }
+
+  .is-focus-mode .editor-layout {
+    flex-direction: row;
+  }
+
+  .layout-splitter-v {
+    display: none;
+  }
+
+  .control-sidebar,
+  .tool-panel:not(.is-focus-float) {
+    width: 100% !important;
+    max-height: 420px;
+    overflow: hidden;
+  }
+
+  .tool-panel.is-focus-float {
+    left: 6px;
+    right: 6px;
+    width: auto !important;
+    max-width: none;
+    top: 6px;
+  }
+
+  .side-tool-tabs .el-tabs__content {
+    max-height: 360px;
+  }
+
+  .object-table-wrap {
+    min-height: 160px;
+  }
+
+  .canvas-panel {
+    min-height: 360px;
+  }
+
+  .is-focus-mode .canvas-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .annotation-editor-container {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .editor-page-head .em-page-title {
+    font-size: var(--em-font-lg);
+  }
+
+  .workspace-toolbar--primary .toolbar-image-select,
+  .workspace-toolbar--primary .toolbar-class-input {
+    width: 100%;
+    max-width: none;
+  }
+
+  .canvas-panel {
+    min-height: min(56dvh, 480px);
+  }
+
+  .tool-panel:not(.is-focus-float) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    width: 100% !important;
+    max-height: 0;
+    margin: 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.28);
+    transition: max-height 0.28s ease;
+  }
+
+  .tool-panel.is-mobile-sheet-open:not(.is-focus-float) {
+    max-height: min(78dvh, 680px);
+  }
+
+  .tool-panel.is-mobile-sheet-open:not(.is-focus-float) .side-tool-tabs .el-tabs__content {
+    max-height: calc(78dvh - 120px);
+  }
+
+  .annotation-mobile-tool-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 36;
+    min-height: var(--em-touch-target-min, 40px);
+    box-shadow: var(--em-shadow-elevated);
+  }
+}

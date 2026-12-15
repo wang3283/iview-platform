@@ -1,0 +1,33 @@
+
+export default {
+  pickImages: 'Select images',
+  searchPlaceholder: 'Image ID / filename / name',
+  project: 'Project',
+  search: 'Search',
+  pickedCount: '{count} selected',
+  colImageId: 'Image ID',
+  colName: 'Name',
+  colSpecies: 'Species / tissue',
+  confirmPick: 'OK ({count})',
+  setKeyword: 'Set name keyword',
+  query: 'Search',
+  refresh: 'Refresh',
+  deleteSelected: 'Delete selected ({count})',
+  colSetName: 'Set name',
+  colSetId: 'Set ID',
+  colGroups: 'Groups',
+  colImages: 'Images',
+  colUpdated: 'Updated',
+  colActions: 'Actions',
+  load: 'Load',
+  goStats: 'Quantitative summary',
+  goCompare: 'Group comparison',
+  emptySet: 'This set has no images. Edit and save first.',
+  needAnnotationOrTask: 'No annotations or task objects on these images. Annotate or run AI/annotation first.',
+  // Hints rewritten for the two statistics routes
+  groupsSpanTasks: "Images in this set belong to different tasks. With an annotation task, each image uses the human annotations of its own annotation task (no model output); with an AI task, only that task's predictions count, and images outside it are excluded and listed.",
+  loadSetFailed: 'Failed to load group set',
+  confirmDeleteSets: 'Delete {count} group set(s)? Linked AI tasks will be unbound. This cannot be undone.',
+  deleteSetsTitle: 'Delete group sets',
+  setsDeleted: 'Deleted {count} group set(s)'
+}
