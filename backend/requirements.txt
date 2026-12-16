@@ -16,6 +16,11 @@ bcrypt==4.0.1
 
 # Task queue, cache and object storage
 celery==5.4.0
+# Celery transport packages pinned: newer kombu needs redis-py 6.1 or later
+kombu==5.6.2
+billiard==4.2.4
+amqp==5.3.1
+vine==5.1.0
 redis==5.2.1
 minio==7.2.13
 

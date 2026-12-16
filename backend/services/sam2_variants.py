@@ -6,9 +6,8 @@ from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 
-_MANIFEST_REL = os.path.join(
-    "..", "..", "scripts", "xanylabeling_server", "sam2_variants.manifest.json"
-)
+# Shipped inside backend/ so that Docker images and plain installs both find it
+_MANIFEST_REL = os.path.join("manifests", "sam2_variants.manifest.json")
 
 
 @lru_cache(maxsize=1)

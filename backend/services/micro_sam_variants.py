@@ -1,4 +1,4 @@
-# μSAM variants and XAL model list (kept in sync with scripts/xanylabeling_server/micro_sam.manifest.json)
+# μSAM variants and XAL model list (kept in sync with services/manifests/micro_sam.manifest.json)
 from __future__ import annotations
 
 import json
@@ -7,9 +7,8 @@ from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 
-_MANIFEST_REL = os.path.join(
-    "..", "..", "scripts", "xanylabeling_server", "micro_sam.manifest.json"
-)
+# Shipped inside backend/ so that Docker images and plain installs both find it
+_MANIFEST_REL = os.path.join("manifests", "micro_sam.manifest.json")
 
 
 @lru_cache(maxsize=1)

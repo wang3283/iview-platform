@@ -77,6 +77,13 @@ Open `http://localhost:5001/emview/` and sign in as the administrator.
 
 Requirements: Python 3.10, Node.js 20, MySQL 8, Redis 7, MinIO, Tesseract OCR.
 
+Create a MySQL user with rights on the database named in `DB_NAME` (`init_platform.py`
+creates the database itself), and start MinIO with `EMVIEW_MINIO_ACCESS_KEY` and
+`EMVIEW_MINIO_SECRET_KEY` from `.env` as its root user and password:
+
+    mysql -u root -p -e "CREATE USER 'iview'@'localhost' IDENTIFIED BY '<DB_PASSWORD>';
+                         GRANT ALL PRIVILEGES ON emview.* TO 'iview'@'localhost';"
+
     # back end
     cd backend
     python -m venv .venv && . .venv/bin/activate
@@ -85,16 +92,18 @@ Requirements: Python 3.10, Node.js 20, MySQL 8, Redis 7, MinIO, Tesseract OCR.
     python scripts/init_platform.py --admin-user admin
     uvicorn app:app --host 0.0.0.0 --port 5001
     celery -A tasks.celery_app worker -Q ingest,ai,stats,default     # in a second shell
+    # on macOS add --pool solo: PyTorch training cannot run in a forked worker there
 
     # front end (development server with hot reload on port 5173)
     cd frontend
     npm ci
     npm run dev
     # or build once; the back end serves backend/static/dist
-    npm run build && cp -r dist ../backend/static/dist
+    npm run build
+    mkdir -p ../backend/static && rm -rf ../backend/static/dist && cp -r dist ../backend/static/dist
 
-    # model service (GPU machine)
-    cd model-server && bash install.sh     # see model-server/README.md
+    # model service (GPU machine; CPU works too, see model-server/README.md)
+    cd model-server && bash install.sh
 
 All settings are read from environment variables or the `.env` file in the repository root;
 `.env.example` lists them. The back end refuses to start when a required secret is missing.

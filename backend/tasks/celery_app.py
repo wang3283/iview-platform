@@ -8,8 +8,9 @@ import config
 
 
 BACKEND_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if BACKEND_ROOT not in sys.path:
-    sys.path.insert(0, BACKEND_ROOT)
+# Celery puts the working folder on sys.path only while it imports this module, so add
+# the backend folder unconditionally: task code imports services/ and core/ lazily.
+sys.path.insert(0, BACKEND_ROOT)
 
 
 celery_app = Celery(

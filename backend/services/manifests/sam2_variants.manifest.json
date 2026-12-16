@@ -1,0 +1,54 @@
+{
+  "default_model_id": "sam2_hiera_tiny",
+  "default_enable_keys": ["tiny"],
+  "variants": [
+    {
+      "key": "tiny",
+      "model_id": "sam2_hiera_tiny",
+      "display_name": "SAM2.1 Hiera Tiny",
+      "model_cfg": "sam2.1_hiera_t",
+      "weights_file": "sam2.1_hiera_tiny.pt",
+      "cfg_file": "sam2.1_hiera_t.yaml",
+      "weights_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt",
+      "cfg_url": "https://raw.githubusercontent.com/facebookresearch/sam2/main/sam2/configs/sam2.1/sam2.1_hiera_t.yaml",
+      "rank": 10,
+      "estimated_vram_gb": 1.0
+    },
+    {
+      "key": "small",
+      "model_id": "sam2_hiera_small",
+      "display_name": "SAM2.1 Hiera Small",
+      "model_cfg": "sam2.1_hiera_s",
+      "weights_file": "sam2.1_hiera_small.pt",
+      "cfg_file": "sam2.1_hiera_s.yaml",
+      "weights_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_small.pt",
+      "cfg_url": "https://raw.githubusercontent.com/facebookresearch/sam2/main/sam2/configs/sam2.1/sam2.1_hiera_s.yaml",
+      "rank": 20,
+      "estimated_vram_gb": 2.5
+    },
+    {
+      "key": "base_plus",
+      "model_id": "sam2_hiera_base_plus",
+      "display_name": "SAM2.1 Hiera Base+",
+      "model_cfg": "sam2.1_hiera_b+",
+      "weights_file": "sam2.1_hiera_base_plus.pt",
+      "cfg_file": "sam2.1_hiera_b+.yaml",
+      "weights_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_base_plus.pt",
+      "cfg_url": "https://raw.githubusercontent.com/facebookresearch/sam2/main/sam2/configs/sam2.1/sam2.1_hiera_b%2B.yaml",
+      "rank": 30,
+      "estimated_vram_gb": 5.0
+    },
+    {
+      "key": "large",
+      "model_id": "sam2_hiera_large",
+      "display_name": "SAM2.1 Hiera Large",
+      "model_cfg": "sam2.1_hiera_l",
+      "weights_file": "sam2.1_hiera_large.pt",
+      "cfg_file": "sam2.1_hiera_l.yaml",
+      "weights_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt",
+      "cfg_url": "https://raw.githubusercontent.com/facebookresearch/sam2/main/sam2/configs/sam2.1/sam2.1_hiera_l.yaml",
+      "rank": 40,
+      "estimated_vram_gb": 10.0
+    }
+  ]
+}

@@ -8,13 +8,15 @@ from utils.database.mysql_db import Base
 class ModelVersion(Base):
     """Model version table - one row per publish of each object type"""
     __tablename__ = "model_version"
+    # Prefix index: utf8mb4 VARCHAR(1000) exceeds the 3072-byte InnoDB key limit
+    __table_args__ = (Index("idx_target", "target_code", mysql_length=191),)
 
     id = Column(BigInteger, primary_key=True, autoincrement=True)
     model_id = Column(String(80), unique=True, nullable=False, comment="model_code+version")
     model_name = Column(String(120), nullable=False, comment="e.g. chloroplast_seg")
     version = Column(String(20), nullable=False, comment="v1.0/v1.1")
     model_type = Column(String(40), comment="yolo_seg/mask_rcnn/sam/cellpose/unet")
-    target_code = Column(String(1000), index=True, comment="target structure code (may be multi-class)")
+    target_code = Column(String(1000), comment="target structure code (may be multi-class)")
     microscope_code = Column(String(40))
     sample_type_code = Column(String(40))
     file_path = Column(String(500), comment="model weight path")

@@ -1,0 +1,33 @@
+{
+  "package_name": "micro-sam",
+  "package_version": "1.8.2",
+  "import_module": "micro_sam",
+  "default_model_id": "micro_sam_vit_b_em_organelles",
+  "interactive_rank": 100,
+  "variants": [
+    {
+      "key": "em_b",
+      "model_id": "micro_sam_vit_b_em_organelles",
+      "display_name": "μSAM EM Organelles (ViT-B)",
+      "micro_sam_model_type": "vit_b_em_organelles",
+      "rank": 110,
+      "estimated_vram_gb": 2.5
+    },
+    {
+      "key": "em_t",
+      "model_id": "micro_sam_vit_t_em_organelles",
+      "display_name": "μSAM EM Organelles (ViT-Tiny)",
+      "micro_sam_model_type": "vit_t_em_organelles",
+      "rank": 105,
+      "estimated_vram_gb": 1.5
+    },
+    {
+      "key": "lm",
+      "model_id": "micro_sam_vit_b_lm",
+      "display_name": "μSAM LM Generalist (ViT-B)",
+      "micro_sam_model_type": "vit_b_lm",
+      "rank": 120,
+      "estimated_vram_gb": 2.5
+    }
+  ]
+}

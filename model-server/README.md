@@ -20,14 +20,19 @@ and copies these files in.
     bash download_weights.sh                          # iView weights (Zenodo) + SAM 2.1 weights
     XANYLABELING_API_KEY=<same as EMVIEW_XAL_API_KEY> bash run.sh
 
-The service listens on port 8008. The iView back end reaches it through `XAL_URL` and
-authenticates with `EMVIEW_XAL_API_KEY`.
+The service listens on port 8008 (set `XAL_HOST` and `XAL_PORT` to change this). The iView
+back end reaches it through `XAL_URL` and authenticates with `EMVIEW_XAL_API_KEY`.
+
+Without an NVIDIA GPU (for example on macOS), change `device: "cuda:0"` to `device: "cpu"` in
+`X-AnyLabeling-Server/configs/auto_labeling/*.yaml` after `install.sh`. Inference then runs
+on the CPU, more slowly.
 
 Optional models:
 
 * **micro-SAM**: `conda install -c conda-forge micro_sam`. Without it the model is skipped.
-* **SAM 3**: request access to the weights from the SAM 3 release, place `sam3.pt` in
-  `weights/sam3/`, and add `segment_anything_3` to `configs/models.yaml`
+* **SAM 3**: install its dependencies with `pip install -e "X-AnyLabeling-Server[sam3]"`
+  (needs PyTorch 2.7 or later), request access to the weights from the SAM 3 release, place
+  `sam3.pt` in `weights/sam3/`, and add `segment_anything_3` to `configs/models.yaml`
   (it is listed there by default; without the weights it fails to load and is skipped).
 
 With Docker, `docker compose --profile gpu up -d --build` in the repository root builds and

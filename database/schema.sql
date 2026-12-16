@@ -130,7 +130,7 @@ CREATE TABLE dataset (
 	PRIMARY KEY (id),
 	UNIQUE (dataset_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-CREATE INDEX ix_dataset_target_code ON dataset (target_code);
+CREATE INDEX idx_target ON dataset (target_code(191));
 
 CREATE TABLE dataset_image (
 	id BIGINT NOT NULL AUTO_INCREMENT,
@@ -627,7 +627,7 @@ CREATE TABLE model_version (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE INDEX ix_model_version_published ON model_version (published);
 CREATE INDEX ix_model_version_research_group_id ON model_version (research_group_id);
-CREATE INDEX ix_model_version_target_code ON model_version (target_code);
+CREATE INDEX idx_target ON model_version (target_code(191));
 CREATE INDEX ix_model_version_visibility ON model_version (visibility);
 
 CREATE TABLE project (

@@ -22,6 +22,15 @@ git -C "$TARGET" checkout --quiet "$UPSTREAM_COMMIT"
 cp -R "$HERE/overlay/." "$TARGET/"
 mkdir -p "$TARGET/weights/iview" "$TARGET/weights/sam2" "$TARGET/weights/sam3"
 
+# Upstream SAM 2 loader reads .type from the device string when no CUDA GPU is present
+python - "$TARGET/app/models/segment_anything_2.py" <<'PYEOF'
+import sys
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+text = text.replace('elif device.type == "mps":', 'elif self.device.type == "mps":')
+open(path, "w", encoding="utf-8").write(text)
+PYEOF
+
 python -m pip install -e "$TARGET[ultralytics]"
 python -m pip install "hydra-core>=1.3.2" "iopath>=0.1.10"
 

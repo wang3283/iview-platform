@@ -35,12 +35,14 @@ class AnnotationTask(Base):
 class Dataset(Base):
     """Training set version table"""
     __tablename__ = "dataset"
+    # Prefix index: utf8mb4 VARCHAR(1000) exceeds the 3072-byte InnoDB key limit
+    __table_args__ = (Index("idx_target", "target_code", mysql_length=191),)
 
     id = Column(BigInteger, primary_key=True, autoincrement=True)
     dataset_id = Column(String(40), unique=True, nullable=False)
     dataset_name = Column(String(200), nullable=False)
     # Can be long with automatic multi-class inference; aligned with DB VARCHAR(1000)
-    target_code = Column(String(1000), index=True)
+    target_code = Column(String(1000))
     annotation_mode = Column(String(20), default="segmentation",
                              comment="segmentation/classification")
     label_source = Column(String(60), default="segmentation",
