@@ -9,6 +9,19 @@ This repository contains the source code of the parts of the platform described 
 paper: the web front end, the back end with its database schema, the task workers and the
 model service.
 
+## Online demo
+
+A running instance of iView is available at <http://xtlab.hzau.edu.cn/emview>.
+Sign in with the demo account:
+
+- Username: `iview_demo`
+- Password: `demo@2026`
+
+The site opens in Chinese; click **English** at the bottom right of the sign-in page to
+switch the interface to English. The demo account is an ordinary user in the *Public demo*
+research group, which holds the example images and tasks. Everyone who uses this account
+sees the same data, so please do not upload confidential images.
+
 ## Features
 
 | Area | What it does |
